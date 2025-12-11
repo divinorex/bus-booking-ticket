@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>All Bookings</h2>
+
+{% if bookings %}
+<table>
+    <thead>
+        <tr>
+            <th>Passenger</th>
+            <th>Bus</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Date</th>
+            <th>Seat</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b.passenger }}</td>
+            <td>{{ b.bus }}</td>
+            <td>{{ b.origin }}</td>
+            <td>{{ b.destination }}</td>
+            <td>{{ b.date }}</td>
+            <td>{{ b.seat }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No bookings yet.</p>
+{% endif %}
+
+<a class="button" href="{{ url_for('show_schedule') }}">Back to Schedules</a>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Bus Schedules</h2>
+
+{% if schedules %}
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Bus</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for schedule in schedules %}
+        <tr>
+            <td>{{ schedule.bus }}</td>
+            <td>{{ schedule.origin }}</td>
+            <td>{{ schedule.destination }}</td>
+            <td>{{ schedule.date }}</td>
+            <td>
+                <a href="{{ url_for('show_seats', schedule_id=schedule.id) }}">Book Seat</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No bus schedules available.</p>
+{% endif %}
+
+{% endblock %}

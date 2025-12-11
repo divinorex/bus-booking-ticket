@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Seat Selection for {{ schedule.bus }}</h2>
+<p>From: {{ schedule.origin }} → To: {{ schedule.destination }}</p>
+<p>Date: {{ schedule.date }}</p>
+
+<form action="{{ url_for('book_seat') }}" method="post">
+    <!-- Pass hidden fields for schedule details -->
+    <input type="hidden" name="bus" value="{{ schedule.bus }}">
+    <input type="hidden" name="origin" value="{{ schedule.origin }}">
+    <input type="hidden" name="destination" value="{{ schedule.destination }}">
+    <input type="hidden" name="date" value="{{ schedule.date }}">
+
+    <!-- Passenger name input -->
+    <label for="passenger">Passenger Name:</label>
+    <input type="text" id="passenger" name="passenger" required>
+
+    <!-- Seat selection dropdown -->
+    <label for="seat">Select Seat:</label>
+    <select id="seat" name="seat" required>
+        {% for s in schedule.seats %}
+            {% if s not in booked_seats %}
+                <option value="{{ s }}">{{ s }}</option>
+            {% endif %}
+        {% endfor %}
+    </select>
+
+    <br><br>
+    <button type="submit">Book Seat</button>
+</form>
+
+{% if booked_seats %}
+<h3>Already Booked Seats:</h3>
+<p>{{ booked_seats | join(", ") }}</p>
+{% endif %}
+
+<a href="{{ url_for('show_schedule') }}">Back to Schedules</a>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Booking Successful!</h2>
+
+<div class="booking-details">
+    <p><strong>Passenger Name:</strong> {{ booking.passenger }}</p>
+    <p><strong>Bus:</strong> {{ booking.bus }}</p>
+    <p><strong>From:</strong> {{ booking.origin }}</p>
+    <p><strong>To:</strong> {{ booking.destination }}</p>
+    <p><strong>Date:</strong> {{ booking.date }}</p>
+    <p><strong>Seat Number:</strong> {{ booking.seat }}</p>
+</div>
+
+<a class="button" href="{{ url_for('show_schedule') }}">Back to Schedules</a>
+{% endblock %}
